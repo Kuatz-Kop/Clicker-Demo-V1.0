@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    
+</head>
+
+<body>
+    <div id="tudo">
+        <div id="tabela">
+            <div class="catTabela">
+                <h2 class="tabelaAbas">Pontos</h2>
+                <p id="tabelaPontos" class="tabelaItens">0</p>
+            </div>
+            <div class="catTabela">
+                <h2 class="tabelaAbas">Cliques totais</h2>
+                <p id="tabelaNC" class="tabelaItens">0</p>
+            </div>
+        </div>
+        <div id="listaUpgrades">
+            <div id="listaUpgradesA">
+                <h2 class="listaUpgradesT">+1</h2>
+                <h2 class="listaUpgradesT">+1/s</h2>
+                <h2 class="listaUpgradesT">+3</h2>
+                <h2 class="listaUpgradesT">+5/s</h2>
+                <h2 class="listaUpgradesT">+10</h2>
+                <h2 class="listaUpgradesT">+20/s</h2>
+            </div>
+            <div id="listaUpgradesB">
+                <button id="upgradePoderDeClique1" onclick="comprarUpgrade1()"></button>
+                <button id="upgradePontosPorSegundo1" onclick="comprarUpgrade2()"></button>
+                <button id="upgradePoderDeClique2" onclick="comprarUpgrade3()"></button>
+                <button id="upgradePontosPorSegundo2" onclick="comprarUpgrade4()"></button>
+                <button id="upgradePoderDeClique3" onclick="comprarUpgrade5()"></button>
+                <button id="upgradePontosPorSegundo3" onclick="comprarUpgrade6()"></button>
+            </div>
+        </div>
+        <button id="botao" onclick="tabelas()">CLICK ME</button>
+    </div>
+</body>
+<script>
+
+    //Variaveis bases
+    var Pontos = 0;
+    var VC = 1;
+    var NC = 0;
+    var CPS = 0;
+    var Tempo = 0;
+
+    //Variaveis de upgrades
+    //VC
+    let numeroDeUpgradePoderDeClique1 = 0;
+    let numeroDeUpgradePoderDeClique2 = 0;
+    let numeroDeUpgradePoderDeClique3 = 0;
+    //CPS
+    let numeroDeUpgradePontosPorSegundo1 = 0;
+    let numeroDeUpgradePontosPorSegundo2 = 0;
+    let numeroDeUpgradePontosPorSegundo3 = 0;
+
+    const tabelaPontos = document.getElementById("tabelaPontos");
+    tabelaPontos.textContent = Pontos;
+    const tabelaNC = document.getElementById("tabelaNC");
+    tabelaNC.textContent = NC;
+    const botao = document.getElementById("botao");
+
+    const upgradePoderDeClique1 = document.getElementById("upgradePoderDeClique1");
+    let valorUpgradePoderDeClique1 = 50;
+    const upgradePoderDeClique2 = document.getElementById("upgradePoderDeClique2");
+    let valorUpgradePoderDeClique2 = 200;
+    const upgradePoderDeClique3 = document.getElementById("upgradePoderDeClique3");
+    let valorUpgradePoderDeClique3 = 750;
+
+    const upgradePontosPorSegundo1 = document.getElementById("upgradePontosPorSegundo1");
+    let valorUpgradePontosPorSegundo1 = 100;
+    const upgradePontosPorSegundo2 = document.getElementById("upgradePontosPorSegundo2");
+    let valorUpgradePontosPorSegundo2 = 300;
+    const upgradePontosPorSegundo3 = document.getElementById("upgradePontosPorSegundo3");
+    let valorUpgradePontosPorSegundo3 = 1000;
+
+    FPS();
+
+
+    function tabelas() {
+        Pontos = Pontos + VC;
+        NC = NC + 1;
+        FPS();
+    }
+
+    function FPS() {
+
+        if (Pontos >= 10000) {
+            alert("Congrats, you finished the demo, stay tuned for future updates.")
+        }
+
+        tabelaPontos.textContent = Pontos;
+        tabelaNC.textContent = NC;
+        upgradePoderDeClique1.textContent = valorUpgradePoderDeClique1;
+        upgradePoderDeClique2.textContent = valorUpgradePoderDeClique2;
+        upgradePoderDeClique3.textContent = valorUpgradePoderDeClique3;
+
+        upgradePontosPorSegundo1.textContent = valorUpgradePontosPorSegundo1;
+        upgradePontosPorSegundo2.textContent = valorUpgradePontosPorSegundo2;
+        upgradePontosPorSegundo3.textContent = valorUpgradePontosPorSegundo3;
+
+        if (Pontos < valorUpgradePoderDeClique1) {
+            upgradePoderDeClique1.classList.add("botaoOFF");
+            upgradePoderDeClique1.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePoderDeClique1) {
+            upgradePoderDeClique1.classList.remove("botaoOFF");
+            upgradePoderDeClique1.classList.add("botaoON");
+        }
+
+        if (Pontos < valorUpgradePoderDeClique2) {
+            upgradePoderDeClique2.classList.add("botaoOFF");
+            upgradePoderDeClique2.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePoderDeClique2) {
+            upgradePoderDeClique2.classList.remove("botaoOFF");
+            upgradePoderDeClique2.classList.add("botaoON");
+        }
+
+        if (Pontos < valorUpgradePoderDeClique3) {
+            upgradePoderDeClique3.classList.add("botaoOFF");
+            upgradePoderDeClique3.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePoderDeClique3) {
+            upgradePoderDeClique3.classList.remove("botaoOFF");
+            upgradePoderDeClique3.classList.add("botaoON");
+        }
+
+
+
+        if (Pontos < valorUpgradePontosPorSegundo1) {
+            upgradePontosPorSegundo1.classList.add("botaoOFF");
+            upgradePontosPorSegundo1.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePontosPorSegundo1) {
+            upgradePontosPorSegundo1.classList.remove("botaoOFF");
+            upgradePontosPorSegundo1.classList.add("botaoON");
+        }
+
+        if (Pontos < valorUpgradePontosPorSegundo2) {
+            upgradePontosPorSegundo2.classList.add("botaoOFF");
+            upgradePontosPorSegundo2.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePontosPorSegundo2) {
+            upgradePontosPorSegundo2.classList.remove("botaoOFF");
+            upgradePontosPorSegundo2.classList.add("botaoON");
+        }
+
+        if (Pontos < valorUpgradePontosPorSegundo3) {
+            upgradePontosPorSegundo3.classList.add("botaoOFF");
+            upgradePontosPorSegundo3.classList.remove("botaoON");
+        } else if (Pontos >= valorUpgradePontosPorSegundo3) {
+            upgradePontosPorSegundo3.classList.remove("botaoOFF");
+            upgradePontosPorSegundo3.classList.add("botaoON");
+        }
+    }
+
+    function comprarUpgrade1() {
+        if (Pontos >= valorUpgradePoderDeClique1) {
+            Pontos = Pontos - valorUpgradePoderDeClique1;
+            VC = VC + 1;
+            numeroDeUpgradePoderDeClique1 = numeroDeUpgradePoderDeClique1 + 1;
+            valorUpgradePoderDeClique1 = 50 + (numeroDeUpgradePoderDeClique1 * 20);
+            FPS();
+        }
+    }
+
+    function comprarUpgrade2() {
+        if (Pontos >= valorUpgradePontosPorSegundo1) {
+            Pontos = Pontos - valorUpgradePontosPorSegundo1;
+            CPS = CPS + 1;
+            numeroDeUpgradePontosPorSegundo1 = numeroDeUpgradePontosPorSegundo1 + 1;
+            valorUpgradePontosPorSegundo1 = 100 + (numeroDeUpgradePontosPorSegundo1 * 30);
+            FPS();
+        }
+    }
+
+    function comprarUpgrade3() {
+        if (Pontos >= valorUpgradePoderDeClique2) {
+            Pontos = Pontos - valorUpgradePoderDeClique2;
+            VC = VC + 3;
+            numeroDeUpgradePoderDeClique2 = numeroDeUpgradePoderDeClique2 + 1;
+            valorUpgradePoderDeClique2 = 200 + (numeroDeUpgradePoderDeClique2 * 50);
+            FPS();
+        }
+    }
+
+    function comprarUpgrade4() {
+        if (Pontos >= valorUpgradePontosPorSegundo2) {
+            Pontos = Pontos - valorUpgradePontosPorSegundo2;
+            CPS = CPS + 5;
+            numeroDeUpgradePontosPorSegundo2 = numeroDeUpgradePontosPorSegundo2 + 1;
+            valorUpgradePontosPorSegundo2 = 300 + (numeroDeUpgradePontosPorSegundo2 * 100);
+            FPS();
+        }
+    }
+
+    function comprarUpgrade5() {
+        if (Pontos >= valorUpgradePoderDeClique3) {
+            Pontos = Pontos - valorUpgradePoderDeClique3;
+            VC = VC + 10;
+            numeroDeUpgradePoderDeClique3 = numeroDeUpgradePoderDeClique3 + 1;
+            valorUpgradePoderDeClique3 = 750 + (numeroDeUpgradePoderDeClique3 * 250);
+            FPS();
+        }
+    }
+
+    function comprarUpgrade6() {
+        if (Pontos >= valorUpgradePontosPorSegundo3) {
+            Pontos = Pontos - valorUpgradePontosPorSegundo3;
+            CPS = CPS + 20;
+            numeroDeUpgradePontosPorSegundo3 = numeroDeUpgradePontosPorSegundo3 + 1;
+            valorUpgradePontosPorSegundo3 = 1000 + (numeroDeUpgradePontosPorSegundo3 * 500);
+            FPS();
+        }
+    }
+
+
+
+    //CPS
+    setInterval(function () {
+        Pontos = Pontos + CPS;
+        FPS();
+    }, 1000);
+
+</script>
+</body>
+
+</html>
