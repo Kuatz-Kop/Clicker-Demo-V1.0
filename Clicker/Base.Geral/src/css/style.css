@@ -1,0 +1,128 @@
+body{
+    background-color: blue;
+}
+
+
+
+#botao{
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    background-color: red;
+    color: darkred;
+    padding: 2%;
+    padding-top: 7.5%;
+    padding-bottom: 7.5%;
+    font-size: 40px;
+    transition: 0.55s;
+    border: 5px solid transparent;
+    border-radius: 999999px;
+    cursor: pointer;
+    text-shadow: 5px;
+    transition: 0.2s;
+}
+
+#botao:hover{
+    border: 5px solid darkred;
+}
+
+#botao:active{
+    border: 5px solid rgb(0, 255, 0);
+}
+
+.botaoON{
+    cursor: pointer;
+    color: darkred;
+    background-color: rgb(0, 255, 0);
+    height: 40px;
+    width: 120px;
+    font-size: 22px;
+    border: 2px solid darkred;
+    border-radius: 15px;
+}
+.botaoOFF{
+    cursor: not-allowed;
+    color: darkred;
+    background-color: red;
+    height: 40px;
+    width: 120px;
+    font-size: 22px;
+    border: 2px solid darkred;
+    border-radius: 15px;
+}
+.botaoON:active{
+    color: red;
+    background-color: rgb(0, 255, 0);
+    border: 4px solid red;
+}
+
+
+
+#tabela{
+    background-color: yellow;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    max-width: fit-content;
+}
+
+.catTabela{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    margin-top: -10px;
+}
+
+.tabelaAbas{
+    padding: 4px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: aqua;
+    background-color: slateblue;
+    border: 1px solid darkred;
+    font-family: sans-serif;
+}
+
+.tabelaItens{
+    margin: 0px;
+    font-size: 30px;
+    color: slateblue;
+}
+
+
+#listaUpgrades{
+    padding: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+    display: flex;
+    background-color: orange;
+    position: absolute;
+    right: 5px;
+    top: 25px;
+    border-radius: 20px;
+    gap: 10px;
+}
+
+#listaUpgradesA{
+    text-align: center;
+    gap: 30px;
+}
+
+#listaUpgradesB{
+    display: flex;
+    flex-direction: column;
+    gap:  29px;
+}
+
+.listaUpgradesT{
+    padding: 4px;
+    border-radius: 10px;
+    font-size: 30px;
+    color: aqua;
+    background-color: orangered;
+    border: 1px solid darkred;
+}
